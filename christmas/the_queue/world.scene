@@ -1,0 +1,11 @@
+// Light, and a floor far below: the road has decks of its own (`decks` in place.blood). The pictures are made in the code.
+scene world min=-400,-60,-150 max=240,120,190
+
+entity view at=214,6,14
+  camera target=196,2,0 fov=46
+entity air
+  sky look=dawn
+entity start at=204,1.4,1.4
+  spawn who=player
+entity wind at=204,3,8
+  sound say="soft wind" range=60 gain=0.2

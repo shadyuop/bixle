@@ -1,0 +1,14 @@
+// Light, ground to walk on, and sounds. The pictures are made in the code.
+scene world min=-150,-60,-230 max=150,140,60
+
+entity view at=5,3.2,9
+  camera target=-1,1.2,0 fov=46
+entity air
+  sky look=moonlit
+entity ground at=0,0,-90
+  terrain size=290 relief=0 flat=140 color=#4b5040 second=#4b5040
+  cover none
+entity start at=7.2,0.1,-108
+  spawn who=player
+entity night at=6,0.5,-90
+  sound say="quiet crickets" range=90 gain=0.14

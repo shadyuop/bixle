@@ -1,0 +1,5 @@
+sound cry seed 3 gain 0.6 reverb 0.9 reverb_mix 0.18 room 22
+saw gain 0.55 freq 420 freq_end 370 attack 0.07 hold 0.5 decay 0.35 band 1150 q 2.2 vibrato 0.035 vibrato_hz 7 trem_hz 13 trem 0.22 repeat 3 every 1.25 climb 1.04 jitter 0.06
+saw gain 0.32 freq 420 freq_end 370 attack 0.07 hold 0.5 decay 0.35 band 2900 q 3 vibrato 0.035 vibrato_hz 7 trem_hz 13 trem 0.3 repeat 3 every 1.25 climb 1.04 jitter 0.06
+sine gain 0.3 freq 420 freq_end 370 attack 0.07 hold 0.5 decay 0.35 vibrato 0.035 vibrato_hz 7 repeat 3 every 1.25 climb 1.04 jitter 0.06
+noise gain 0.1 attack 0.05 hold 0.12 decay 0.2 band 2400 q 1.5 repeat 3 every 1.25

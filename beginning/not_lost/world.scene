@@ -1,0 +1,12 @@
+// Light, ground to walk on, and sounds. The pictures are made in the code.
+scene world min=-300,-60,-300 max=300,90,300
+
+entity view at=-2,3.2,6
+  camera target=0,4,-20 fov=46
+entity air
+  sky look=golden_hour
+entity ground
+  terrain size=640 relief=0 flat=310 color=#a89c88 second=#a89c88
+  cover none
+entity start at=0,0.1,8
+  spawn who=player
