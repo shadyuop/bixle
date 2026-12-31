@@ -1,0 +1,14 @@
+// Light, ground to walk on, and sounds. The pictures are made in the code.
+scene world min=-150,-60,-150 max=150,90,150
+
+entity view at=5,3.2,9
+  camera target=-1,1.2,0 fov=46
+entity air
+  sky look=golden_hour
+entity ground at=0,-1.7,-20
+  terrain size=330 relief=0 flat=160 color=#8a8258 second=#8a8258
+  cover none
+entity start at=1.9,0.1,4
+  spawn who=player
+entity water at=-4,0.2,3
+  sound say="soft water stream" range=30 gain=0.25
