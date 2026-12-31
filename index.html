@@ -50,7 +50,7 @@ a.last small{color:#ffd98a}
 <script>globalThis.bixleWho=(()=>{const S='bones:bixle:',at=q=>document.querySelector('#who '+q),W={ar:{hi:'أهلاً بيك!',again:'الاسم والسن',what:'الناس جوّه الحكاية هينادوك باسمك.',name:'اسمك إيه؟',age:'عندك كام سنة؟',once:'بنسأل مرة واحدة بس. تقدر تغيّرهم بعدين، وبيفضلوا على جهازك.',go:'يلا نبدأ',keep:'احفظ',other:'English',back:'رجوع'},
 en:{hi:'Welcome!',again:'Name and age',what:'The people in the story will call you by your name.',name:'What is your name?',age:'How old are you?',once:'We ask only once. You can change them later, and they stay on your device.',go:"Let's begin",keep:'Keep',other:'عربي',back:'Back'}}
 const enc=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))),raw=k=>{const m=globalThis.bixleKept;if(m?.has(k))return m.get(k);try{return localStorage.getItem(S+k)}catch{return null}},get=k=>{try{return new TextDecoder().decode(Uint8Array.from(atob(raw(k)||''),c=>c.charCodeAt(0)))}catch{return''}}
-const set=(k,t)=>{const v=enc(t);globalThis.bixleKept?.delete?.(k);try{localStorage.setItem(S+k,v)}catch{(globalThis.bixleKept??=new Map()).set(k,v)}}
+const set=(k,t)=>{const v=enc(t);globalThis.bixleKept?.delete?.(k);try{localStorage.setItem(S+k,v)}catch{(globalThis.bixleKept??=new Map()).set(k,v)};dispatchEvent(new StorageEvent('storage',{key:S+k,newValue:v}))}
 // Whoever played before this page asked has the name in the life already.
 const name=()=>get('name').trim()||(get('room').split('\n').find(l=>l.startsWith('name '))||'').slice(5).trim(),lang=()=>get('language').trim()==='en'?'en':'ar'
 let done=null,first=true;const box=document.getElementById('who'),field=at('input[type=text]'),age=at('input[type=range]'),go=at('button[type=submit]'),side=at('.side')

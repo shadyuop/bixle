@@ -42,7 +42,7 @@ const FONTS = ["bones-serif.ttf"]
 
 const PACKED = false
 
-const FIRST = '80d2efe8005b'
+const FIRST = '02c2fa26886e'
 
 const AIDES = 3
 

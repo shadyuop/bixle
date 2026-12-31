@@ -42,7 +42,7 @@ const FONTS = ["ElMessiri.ttf"]
 
 const PACKED = false
 
-const FIRST = '42740a1d43e5'
+const FIRST = '8c2d32e9a1f5'
 
 const AIDES = 3
 
