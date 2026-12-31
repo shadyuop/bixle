@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>فحص كارت الشاشة</title>
+<style>body{background:#0f1230;color:#eee;font:18px/1.6 system-ui;margin:20px}h1{font-size:22px}pre{direction:ltr;text-align:left;font:14px/1.5 monospace;white-space:pre-wrap;background:#0008;padding:12px;border-radius:8px}</style></head>
+<body><h1>فحص كارت الشاشة</h1><p id="p">بيفحص…</p><pre id="o"></pre>
+<script type="module">
+const o=document.getElementById('o'),p=document.getElementById('p'),say=(...a)=>o.textContent+=a.join(' ')+'\n'
+const PLACE=`
+struct Pic { rect: vec4f, at: vec4f };
+struct One { pos: vec3f, size: f32, turn: f32, pic: f32, sides: f32, glow: f32, tint: vec4f };
+struct Side { pic: u32, flip: f32 };
+struct O { @builtin(position) p: vec4f, @location(0) @interpolate(flat) v: vec4u };
+fn spot(v: u32, i: u32) -> vec4f { let c = array<vec2f, 6>(vec2f(0, 0), vec2f(1, 0), vec2f(0, 1), vec2f(0, 1), vec2f(1, 0), vec2f(1, 1))[v]; return vec4f((f32(i) + c.x) / 8.0 * 2.0 - 1.0, c.y * 2.0 - 1.0, 0.5, 1.0); }
+`, STRUCTS=PLACE+`
+@group(0) @binding(0) var<storage, read> st_pics: array<Pic>;
+@group(0) @binding(1) var<storage, read> st_ones: array<One>;
+`, SIDE=`fn st_side(t: One, to: vec3f, right: vec3f) -> Side {
+  if (t.sides < 0.5) { return Side(u32(t.pic), 1.0); }
+  let f = vec3f(-sin(t.turn), 0.0, -cos(t.turn)); let x = dot(f, right); if (t.sides < 1.5) { return Side(u32(t.pic), select(1.0, -1.0, x < 0.0)); }
+  let round = (t.sides - 1.0) * 2.0; let k = i32(floor(atan2(x, dot(f, to)) / 6.2831853 * round + 0.5)); return Side(u32(t.pic + f32(abs(k))), select(1.0, -1.0, k < 0));
+}
+`, TO=`let d = vec3f(0.0, 2.0, 9.0) - t.pos; let to = normalize(vec3f(d.x, 0.0, d.z) + vec3f(0, 0, 1e-5)); let right = vec3f(to.z, 0.0, -to.x);`,
+vs=b=>`@vertex fn vs(@builtin(vertex_index) v: u32, @builtin(instance_index) i: u32) -> O { ${b} }`
+const TESTS={
+ 'A as in the game':STRUCTS+SIDE+vs(`let t = st_ones[i]; ${TO} let s = st_side(t, to, right); let c = st_pics[s.pic]; return O(spot(v, i), vec4u(s.pic, u32(c.rect.x), u32(t.pic), u32(t.sides)));`),
+ 'B number read alone':STRUCTS+vs(`let n = u32(st_ones[i].pic); return O(spot(v, i), vec4u(n, u32(st_pics[n].rect.x), n, u32(st_ones[i].sides)));`),
+ 'C plain rows':PLACE+`@group(0) @binding(0) var<storage, read> st_pics: array<vec4f>;
+@group(0) @binding(1) var<storage, read> st_ones: array<vec4f>;
+fn st_side(b: vec4f, to: vec3f, right: vec3f) -> vec2f {
+  let f = vec3f(-sin(b.x), 0.0, -cos(b.x)); let x = dot(f, right); let round = max((b.z - 1.0) * 2.0, 1.0); let k = floor(atan2(x, dot(f, to)) / 6.2831853 * round + 0.5);
+  let many = step(1.5, b.z); let turns = step(0.5, b.z); let way = mix(x, k, many); return vec2f(b.y + abs(k) * many, 1.0 - 2.0 * turns * (1.0 - step(0.0, way)));
+}
+`+vs(`let ta = st_ones[i * 3u]; let tb = st_ones[i * 3u + 1u]; let t = One(ta.xyz, ta.w, tb.x, tb.y, tb.z, tb.w, vec4f(1.0)); ${TO} let s = st_side(tb, to, right); let n = u32(s.x + 0.5) * 2u; let r = st_pics[n]; return O(spot(v, i), vec4u(n / 2u, u32(r.x), u32(t.pic), u32(t.sides)));`)}
+const FS=`
+@fragment fn fs(o: O) -> @location(0) vec4u { return o.v; }`
+try{
+ if(!navigator.gpu)throw Error('no WebGPU here')
+ const a=await navigator.gpu.requestAdapter({powerPreference:'high-performance'});if(!a)throw Error('no adapter')
+ const D=await a.requestDevice(),f=a.info??{};say('card:',f.vendor,f.architecture,f.device,f.description);say('browser:',(navigator.userAgent.match(/Chrome\/[\d.]+/)??['?'])[0]);D.addEventListener('uncapturederror',e=>say('error:',e.error.message.slice(0,200)))
+ const N=8,M=3000,ones=new Float32Array(N*12),pics=new Float32Array(M*8),want=[0,177,520,801,1204,1777,2300,2900],sides=[0,3,0,3,1,3,0,3]
+ for(let i=0;i<M;i++)pics.set([i+10000,7,30,90,-15,90,i%9,0],i*8)
+ for(let i=0;i<N;i++)ones.set([i-4,0,0,.02,i*.8,want[i],sides[i],.1,1,1,1,0],i*12)
+ const buf=d=>{const b=D.createBuffer({size:d.byteLength,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST});D.queue.writeBuffer(b,0,d);return b},P=buf(pics),S=buf(ones)
+ let bad=[]
+ for(const[name,code]of Object.entries(TESTS)){
+  const m=D.createShaderModule({code:code+FS}),pipe=D.createRenderPipeline({layout:'auto',vertex:{module:m,entryPoint:'vs'},fragment:{module:m,entryPoint:'fs',targets:[{format:'rgba32uint'}]},primitive:{topology:'triangle-list'}})
+  const t=D.createTexture({size:[8,1],format:'rgba32uint',usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC}),R=D.createBuffer({size:256,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ}),e=D.createCommandEncoder()
+  const q=e.beginRenderPass({colorAttachments:[{view:t.createView(),loadOp:'clear',storeOp:'store',clearValue:[9,9,9,9]}]});q.setPipeline(pipe);q.setBindGroup(0,D.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:P}},{binding:1,resource:{buffer:S}}]}));q.draw(6,N);q.end()
+  e.copyTextureToBuffer({texture:t},{buffer:R,bytesPerRow:256},[8,1]);D.queue.submit([e.finish()]);await R.mapAsync(GPUMapMode.READ);const g=new Uint32Array(R.getMappedRange().slice(0))
+  const ok=want.every((w,i)=>g[i*4]>=w&&g[i*4]<=w+(sides[i]===3?2:0)&&g[i*4+1]===g[i*4]+10000&&g[i*4+2]===w);if(!ok)bad.push(name[0])
+  say((ok?'OK   ':'BAD  ')+name);say('   picture:',want.map((_,i)=>g[i*4]).join(' '));say('   row    :',want.map((_,i)=>g[i*4+1]).join(' '));say('   given  :',want.map((_,i)=>g[i*4+2]).join(' '))
+ }
+ say('wanted     :',want.join(' '))
+ p.textContent=bad.length?'لقينا غلط في: '+bad.join('، ')+'. ابعت صورة للشاشة دي.':'كله سليم هنا. ابعت صورة للشاشة دي برضه.'
+}catch(e){p.textContent='الفحص وقف. ابعت صورة للشاشة دي.';say(e.message)}
+</script></body></html>
