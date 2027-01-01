@@ -1,0 +1,19 @@
+// Light and sounds. Ground, pictures and sky are made in the code; what one stands on is added there too.
+scene world min=-220,-60,-220 max=620,160,1000
+
+entity view at=5,3.2,9
+  camera target=-1,1.2,0 fov=46
+entity air
+  sky look=moonlit
+entity start at=2.5,0.2,9
+  spawn who=player
+entity night at=6,0.5,8
+  sound say="quiet crickets" range=60 gain=0.16
+entity lane at=400,0.5,4
+  sound say="quiet crickets" range=40 gain=0.1
+entity camp at=0,0.4,400
+  sound say="fire" range=16 gain=0.5
+entity waste at=0,1,800
+  sound say="low soft wind" range=70 gain=0.35
+entity ridge at=400,1,400
+  sound say="soft wind" range=60 gain=0.2

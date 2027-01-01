@@ -1,0 +1,20 @@
+// Light, the lake, and sounds. The pictures are made in the code.
+scene world min=-150,-60,-150 max=150,90,250
+
+entity view at=5,3.2,9
+  camera target=-1,1.2,0 fov=46
+entity air
+  sky look=golden_hour
+entity ground at=0,-1.6,40
+  terrain size=560 relief=0 flat=280 color=#6b7044 second=#6b7044
+  cover none
+entity lake at=0,-0.24,97
+  water size=300,192 waves=0.02 color=#1c4a5c depth=1.4
+entity start at=-2.5,0.1,-2.4
+  spawn who=player
+entity shore at=0,0.5,2
+  sound say="soft slow waves" range=70 gain=0.3
+entity house at=62,0.5,-46
+  sound say="quiet small fire" range=16 gain=0.15
+entity night at=62,0.5,-34
+  sound say="quiet crickets" range=60 gain=0.12

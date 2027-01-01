@@ -1,0 +1,15 @@
+// Light, ground to walk on, and sounds. The pictures are made in the code. The ground lies as deep as the river bed: one can stand in the river.
+// The banks are a box that the chapter adds.
+scene world min=-150,-60,-150 max=150,90,150
+
+entity view at=5,3.2,9
+  camera target=-1,1.2,0 fov=46
+entity air
+  sky look=dawn
+entity ground at=0,-1.16,0
+  terrain size=290 relief=0 flat=140 color=#5a4a34 second=#5a4a34
+  cover none
+entity start at=0,0.1,8
+  spawn who=player
+entity night at=6,0.5,14
+  sound say="quiet crickets at night" range=60 gain=0.12

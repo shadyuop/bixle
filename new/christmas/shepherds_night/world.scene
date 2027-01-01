@@ -1,0 +1,21 @@
+// The night of the shepherds. The pictures are made in art.blood and place.blood; here lie light, ground to walk on, and what is solid.
+scene world min=-230,-60,-280 max=980,90,230
+
+entity view at=5,3.2,9
+  camera target=-1,1.2,0 fov=46
+entity air
+  sky look=golden_hour
+entity ground
+  terrain size=420 relief=0 flat=90 color=#6b7044 second=#6b7044
+  cover none
+entity start at=1.5,0.1,15
+  spawn who=player
+
+entity fire at=0,0.35,0
+  effect name=fire scale=0.55
+  sound say="crackling camp fire" range=14
+entity crickets at=6,0.5,8
+  sound say="quiet crickets at night" range=60 gain=0.25
+entity voices at=0,-1,0
+  sound name=sheep_baa file=sheep_baa.sfx loop=no
+  sound name=spell_heal file=spell_heal.sfx loop=no

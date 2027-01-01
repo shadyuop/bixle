@@ -1,0 +1,14 @@
+style pixel-rich version=1
+about Pixels that lie on the things: light and shadow fall on the same dots as the paint, in four steps, with a colour mood for each hour.
+for 3d
+needs shader
+ground=#d9b36a paper=#fff4d8 ink=#1d1726 main=#b8493c second=#3f6f9f accent=#e6ac48 light=#fff4d8 dark=#2a2350
+normals=smooth pattern=0 steps=4
+
+own points=48 8 96 dots of the paint to a metre
+own drift=0.45 0 3 metres a second that the shadows of clouds go
+own clouds=0.26 0 1 how much of the land lies under clouds
+own stains=1 0 1 how much walls and ground are stained by the weather
+own puffs=0.37 0 1 how much of the sky lies behind painted clouds
+own edge=0.75 0 1 how bright the one dot on the sunny side of people is
+game shader=pixel-rich calm=1 relief=1 line=0 inner=0 glow=0.05 air=0
