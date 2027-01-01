@@ -95,4 +95,112 @@ if (coarse && !alone && can) {
   }
 }
 }</script>
-<script id="named">(n=>{const f=()=>{if(document.title!==n)document.title=n};f();new MutationObserver(f).observe(document.head,{childList:true,subtree:true,characterData:true})})("البير الساعة 12 · Bixle")</script>
+<script id="named">(n=>{const f=()=>{if(document.title!==n)document.title=n};f();new MutationObserver(f).observe(document.head,{childList:true,subtree:true,characterData:true})})("البير الساعة 12 · Bixle")</script><script>globalThis.bixle={"feedback": {"form": "https://docs.google.com/forms/d/e/1FAIpQLSfCi3qCIs2o2YPNveuoiv39DxSaT0mT9gD-jCihDAHM77c6XA/formResponse", "fields": {"message": "entry.1525128297", "face": "entry.737304002", "name": "entry.1905303883", "chapter": "entry.2081728825", "task": "entry.444724385", "language": "entry.63649531", "device": "entry.1538134739", "version": "entry.610466064"}}, "names": {"noon_well": "البير الساعة 12"}, "names_en": {"noon_well": "The well at noon"}, "version": "rich well, feedback button"};globalThis.bixleOpen=()=>"noon_well"</script><!-- The feedback box and the field for a chapter's word; games/room/bundle.py puts this into every page. Where messages go stands in feedback.json alone: `form` (the address that ends in /formResponse;
+empty: nothing goes out, everything waits in this browser) and `fields`. A page on this computer (127.0.0.1) sends only to a form that is on this computer too. No cookies, nothing but what the box says. -->
+<style>
+#say{position:fixed;z-index:7;padding:0;border:0;border-radius:50%;background:#1c2440;color:#ffd27a;box-shadow:0 0 0 2px #e8b048;cursor:pointer;opacity:.3;transition:opacity .3s;touch-action:manipulation}
+#say svg{display:block;width:60%;height:60%;margin:20%}#say.clear,#say:hover,#say:focus-visible{opacity:.95}#say:focus-visible{outline:3px solid #fff}
+.sheet{position:fixed;inset:0;z-index:10;display:none;place-items:center;background:#080810b8;font:16px/1.45 system-ui,sans-serif;color:#f4ecd8;overflow:auto;overscroll-behavior:contain}
+.sheet.on{display:grid}.sheet form{box-sizing:border-box;width:min(94vw,460px);margin:8px auto;padding:14px 18px;border-radius:14px;border:2px solid #e8b048;background:#1c2440;display:grid;gap:9px}
+.sheet h2{margin:0;font-size:19px;color:#ffe8b0;text-align:center}.sheet p{margin:0;font-size:13px;color:#b8c2e0;overflow-wrap:anywhere}
+.sheet textarea,.sheet input{box-sizing:border-box;width:100%;padding:8px 10px;border:2px solid #4a5a80;border-radius:8px;background:#f4ecd8;color:#20180c;font:inherit;resize:none}
+.sheet :is(textarea,input,button):focus-visible{outline:3px solid #ffd27a;outline-offset:1px}
+.sheet button{min-height:44px;padding:4px 16px;border-radius:10px;border:2px solid #4a5a80;background:#2a3558;color:#f4ecd8;font:600 16px/1.3 system-ui,sans-serif;cursor:pointer}
+.sheet button.main{background:#e8b048;border-color:#e8b048;color:#20180c;flex:2}.sheet button:disabled{opacity:.45;cursor:default}.row{display:flex;gap:10px}.row>*{flex:1}
+.faces button{display:grid;place-items:center;gap:2px;padding:6px;font-size:13px;min-width:64px}.faces svg{width:34px;height:34px}.faces button[aria-pressed=true]{background:#e8b048;color:#20180c;border-color:#fff}
+#word input{direction:ltr;text-align:center;font:800 30px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase}#word .note{font-size:16px;text-align:center;min-height:1.5em}#word .note.wrong{color:#ffb090}
+#how{position:fixed;z-index:6;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);transform:translateX(-50%);display:none;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;border:1px solid #e8b04899;background:#1c2440d9;color:#ffe8b0;font:600 14px/1.3 system-ui,sans-serif;white-space:nowrap}
+/* On the hill the words stand below. */
+#how.high{bottom:auto;top:max(84px,16%)}#how.on{display:flex}#how button{width:44px;height:44px;padding:4px;border:0;border-radius:50%;background:none;color:#f4ecd8;font:20px/1 system-ui;cursor:pointer}#how button:hover,#how button:focus-visible{background:#4a5a80}#how svg{width:28px;height:28px}
+@media(max-height:480px){.sheet form{gap:6px;padding:8px 14px;width:min(94vw,600px)}.sheet textarea{height:3.2em}.faces button{grid-auto-flow:column;justify-content:center;gap:10px;min-height:44px}.faces svg{width:28px;height:28px}.sheet h2{font-size:17px}.sheet p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#say{transition:none}}
+</style>
+<button id="say" type="button"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 2h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 5v-5H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#1c2440" d="M5 7h2v2H5zM9 7h2v2H9zM13 7h2v2h-2z"/></svg></button>
+<div id="how" role="group"></div>
+<div id="box" class="sheet" role="dialog" aria-modal="true" aria-labelledby="box-t"><form autocomplete="off"><h2 id="box-t"></h2><div class="row faces"></div>
+<textarea rows="4" maxlength="1000"></textarea><input class="name" maxlength="40"><p class="along"></p><div class="row"><button class="main" type="submit"></button><button class="shut" type="button"></button></div></form></div>
+<div id="word" class="sheet" role="dialog" aria-modal="true" aria-labelledby="word-t"><form autocomplete="off"><h2 id="word-t"></h2>
+<input lang="en" maxlength="12" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-labelledby="word-t"><p class="note" role="status"></p><div class="row"><button class="main" type="submit"></button><button class="shut" type="button"></button></div></form></div>
+<script>{const B=globalThis.bixle,F=B.feedback||{},at=id=>document.getElementById(id),STORE='bones:bixle:',WAIT='bixle-wait'
+const WORDS={ar:{say:'قول رأيك',title:'قول رأيك',how:'كانت عاملة إزاي؟',ask:'إيه اللي عجبك؟ إيه اللي لخبطك؟',name:'اسمك (لو تحب)',send:'ابعت',shut:'رجوع',happy:'حلوة',okay:'نص نص',sad:'مش حلوة',
+along:'هيتبعت معاها: ',end:'. ومفيش أي حاجة تانية.',room:'أوضة مينا',computer:'كمبيوتر',phone:'موبايل',screen:'شاشة',picture:'صورة',lang:'عربي',version:'نسخة ',sent:'شكراً! اتبعتت.',kept:'شكراً! محفوظة هنا، وهتتبعت أول ما ينفع.',sep:'، '},
+en:{say:'Tell us what you think',title:'Tell us what you think',how:'How was it?',ask:'What did you like? What confused you?',name:'Your name (if you like)',send:'Send',shut:'Back',happy:'Good',okay:'So-so',sad:'Not good',
+along:'Sent along with it: ',end:'. Nothing else.',room:"Mina's room",computer:'computer',phone:'phone',screen:'screen',picture:'picture',lang:'English',version:'version ',sent:'Thank you! It is sent.',kept:'Thank you! It is kept here and goes out as soon as it can.',sep:', '}}
+const FACES={happy:'M10 20q8 9 16 0',okay:'M11 23h14',sad:'M10 26q8-9 16 0'}
+const face=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 36 36');for(const [d,o] of [['M18 3a15 15 0 1 0 .01 0z',{fill:'#ffd27a',stroke:'#7a4a10'}],['M12 13v3M24 13v3',{stroke:'#3a2408'}],[FACES[n],{fill:'none',stroke:'#3a2408'}]]){const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',d);p.setAttribute('stroke-width',3);p.setAttribute('stroke-linecap','round');for(const k in o)p.setAttribute(k,o[k]);s.append(p)}return s}
+const text=b=>new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)))
+const kept=k=>{const m=globalThis.bixleKept;let v=m?.has(k)?m.get(k):null;if(v===null)try{v=localStorage.getItem(STORE+k)}catch{}try{return v?text(v):''}catch{return''}}
+const lang=()=>kept('language').trim()==='en'?'en':'ar',coarse=matchMedia('(pointer:coarse)').matches
+// What the picture is like on this device: size of the screen, points to a pixel, the step of quality and the points that are drawn. Nothing that tells who it is.
+let fine='';const gadget=()=>`${coarse?'phone':'computer'} screen ${innerWidth}x${innerHeight} @${+devicePixelRatio.toFixed(2)}${fine?' picture '+fine:''}`
+let menu='play',task='',up=null,mood='',about='',before=null
+const open=()=>globalThis.bixleOpen?.()||''
+
+// The waiting list: in this browser, or only in the page's memory where nothing can be kept.
+let memory=[];const load=()=>{try{const l=JSON.parse(localStorage.getItem(WAIT)||'[]');return Array.isArray(l)?l:[]}catch{return memory}}
+const store=l=>{memory=l;try{l.length?localStorage.setItem(WAIT,JSON.stringify(l)):localStorage.removeItem(WAIT)}catch{}}
+const local=h=>/^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost)$/.test(h),may=()=>{try{const u=new URL(F.form);return !!F.fields&&(!local(location.hostname)||local(u.hostname))}catch{return false}}
+// One after the other, and in one window only. What was on its way when the page closed may have arrived: it goes once more and says so in the version, so that a double can be told.
+const run=async()=>{for(const id of load().map(m=>m.id)){const l=load(),m=l.find(x=>x.id===id);if(!m)continue
+const again=!!m.going;m.going=1;store(l);const body=new URLSearchParams();for(const k in F.fields)body.set(F.fields[k],k==='version'&&again?m.version+' again':m[k]||'')
+try{// On a page that shares memory without the service worker (isolate.js) an answer is thrown away although the message has arrived: there it is sent without one.
+if(globalThis.crossOriginIsolated&&!navigator.serviceWorker?.controller&&new URL(F.form).origin!==location.origin){if(!navigator.sendBeacon(F.form,body))throw 0}else await fetch(F.form,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',body});store(load().filter(x=>x.id!==id))}catch{const n=load(),x=n.find(y=>y.id===id);if(x){delete x.going;store(n)}return false}}return true}
+let busy=null;const flush=()=>{if(!may()||navigator.onLine===false)return Promise.resolve(false);return busy??=(navigator.locks?navigator.locks.request('bixle-wait',run):run()).catch(()=>false).finally(()=>{busy=null})}
+addEventListener('online',()=>flush());setTimeout(flush,6000)
+
+// While a sheet is open the game hears no key: they end here, before the game's own listeners.
+for(const n of ['keydown','keyup','keypress'])addEventListener(n,e=>{if(!up)return;const inside=up.contains(e.target)
+if(n==='keydown'&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();shut();return}
+if(n==='keydown'&&e.key==='Tab'){const all=[...up.querySelectorAll('button:not(:disabled),input,textarea')],i=all.indexOf(document.activeElement);e.preventDefault();all[(i+(e.shiftKey?all.length-1:1)+(i<0&&e.shiftKey?1:0))%all.length].focus()}
+if(!inside||e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation()}},true)
+for(const s of ['box','word','say','how'])for(const n of ['keydown','keyup','keypress','input','pointerdown','pointerup','mousedown','touchstart','touchend'])at(s).addEventListener(n,e=>e.stopPropagation())
+// The finger that opened a sheet through the game still sends its click, and it would land on the sheet.
+let since=0;for(const s of ['box','word'])at(s).addEventListener('click',e=>{if(e.isTrusted&&e.detail&&performance.now()-since<450){e.preventDefault();e.stopImmediatePropagation()}},true)
+const raise=s=>{since=performance.now();before=document.activeElement;up=at(s);up.classList.add('on');at('how').classList.remove('on')}
+const lower=()=>{up?.classList.remove('on');up=null;document.activeElement?.blur?.();before?.focus?.({preventScroll:true})}
+const shut=()=>{if(up===at('word'))answer('-');const chapter=up===at('box')&&open();lower();if(chapter)dispatchEvent(new Event('focus'))}
+
+// The box.
+const box=at('box'),form=box.querySelector('form'),words=box.querySelector('textarea'),who=box.querySelector('.name'),along=box.querySelector('.along'),send=box.querySelector('.main'),faces=box.querySelector('.faces')
+let note=null;const ready=()=>{send.disabled=!mood&&!words.value.trim();for(const b of faces.children)b.setAttribute('aria-pressed',b.dataset.face===mood)}
+const show=(chapter,first)=>{const L=lang(),W=WORDS[L];note={chapter,task:chapter&&chapter===open()?task:'',language:L,device:gadget(),version:B.version||B.room};mood=first||'';about=chapter
+box.dir=L==='ar'?'rtl':'ltr';at('box-t').textContent=first?W.how:W.title;words.placeholder=W.ask;words.setAttribute('aria-label',W.ask);who.placeholder=W.name;who.setAttribute('aria-label',W.name);send.textContent=W.send;box.querySelector('.shut').textContent=W.shut;send.hidden=false
+faces.replaceChildren(...Object.keys(FACES).map(n=>{const b=document.createElement('button');b.type='button';b.dataset.face=n;b.append(face(n),W[n]);b.onclick=()=>{mood=mood===n?'':n;ready()};return b}))
+const name=(L==='ar'?B.names:B.names_en||B.names)[chapter]||chapter;along.textContent=W.along+[chapter?name:W.room,note.task&&'\u2068'+note.task+'\u2069',W.lang,note.device.replace(/^\w+/,w=>W[w]).replace('screen',W.screen).replace('picture',W.picture),W.version+'\u2066'+note.version+'\u2069'].filter(Boolean).join(W.sep)+W.end
+if(open()){document.exitPointerLock?.();dispatchEvent(new Event('blur'))}raise('box');ready();if(!coarse)words.focus()}
+words.addEventListener('input',ready)
+form.addEventListener('submit',async e=>{e.preventDefault();if(send.disabled)return;const W=WORDS[lang()];send.disabled=true
+const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),message:words.value.trim().slice(0,1000),face:mood,name:who.value.trim().slice(0,40),...note};store([...load(),item].slice(-40));words.value=''
+await Promise.race([flush().then(()=>load().some(x=>x.id===item.id)&&flush()),new Promise(r=>setTimeout(r,4000))]);along.textContent=load().some(x=>x.id===item.id)?W.kept:W.sent
+if(up===box)setTimeout(()=>{if(up===box&&!words.value)shut()},1600)})
+box.querySelector('.shut').onclick=shut;box.addEventListener('click',e=>{if(e.target===box)shut()})
+at('say').onclick=()=>show(open(),'')
+
+// The one question when a chapter is done, once for each. Nobody has to answer: it goes by itself.
+const how=at('how');let bell=0;const asked=()=>{try{return(localStorage.getItem('bixle-asked')||'').split(' ')}catch{return[]}}
+const question=id=>{if(up||open()||asked().includes(id)||!B.names[id])return;try{localStorage.setItem('bixle-asked',[...asked(),id].filter(Boolean).join(' '))}catch{}
+const L=lang(),W=WORDS[L],t=document.createElement('span'),no=document.createElement('button');t.textContent=W.how;no.type='button';no.textContent='×';no.setAttribute('aria-label',W.shut);no.onclick=()=>how.classList.remove('on');how.dir=L==='ar'?'rtl':'ltr'
+how.replaceChildren(t,...Object.keys(FACES).map(n=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',W[n]);b.title=W[n];b.append(face(n));b.onclick=()=>show(id,n);return b}),no);how.classList.toggle('high',B.here==='mount');how.classList.add('on');clearTimeout(bell);bell=setTimeout(()=>how.classList.remove('on'),8000)}
+// Whoever goes on is not asked any more.
+for(const n of ['keydown','pointerdown'])addEventListener(n,e=>{if(how.contains(e.target))return;if(n==='pointerdown'||/^(Key[JKN]|Space|Enter|Escape)$/.test(e.code))how.classList.remove('on')},true)
+
+// The field for a chapter's word. All that it says comes from the room.
+const word=at('word'),field=word.querySelector('input'),hint=word.querySelector('.note');let latin=''
+const answer8=t=>answer(String.fromCharCode(...new TextEncoder().encode(t)))
+const answer=t=>{const v=btoa(t);(globalThis.bixleKept??=new Map()).set('answer',v);dispatchEvent(new StorageEvent('storage',{key:STORE+'answer',newValue:v}))}
+field.addEventListener('input',()=>{const foreign=/[^\x00-\x7f]/.test(field.value),v=field.value.replace(/[^a-z ]/gi,'');if(v!==field.value)field.value=v;if(foreign){hint.textContent=latin;hint.classList.add('wrong')}else if(v)hint.classList.remove('wrong')})
+word.querySelector('form').addEventListener('submit',e=>{e.preventDefault();answer(field.value.replace(/[^a-z]/gi,'')||' ')});word.querySelector('.shut').onclick=shut;word.addEventListener('click',e=>{if(e.target===word)shut()})
+const askWord=t=>{const [L,title,go,back,only,say,wrong]=t.split('\n');word.dir=L==='ar'?'rtl':'ltr';latin=only;at('word-t').textContent=title;word.querySelector('.main').textContent=go;word.querySelector('.shut').textContent=back;hint.textContent=say;hint.classList.toggle('wrong',!!wrong)
+if(up!==word){if(up)lower();field.value='';raise('word')}else if(wrong)field.select();field.focus()}
+
+// From the game: "?…" the field, "." it goes, "=ID" somebody has come home from a chapter, "m…" which menu is open, "t…" the task.
+globalThis.bixleHear=b=>{const t=text(b);if(t[0]==='?')askWord(t.slice(1));else if(t==='.'){if(up===word)lower()}else if(t[0]==='=')question(t.slice(1));else if(t==='g')globalThis.bixleLight=true;else if(t[0]==='q'){fine=t.slice(1);return}else if(t==='n'||t==='n1'){bixleWho.ask(n=>answer8(n||'-'),t==='n');return}else if(t==='n?'){answer8(bixleWho.name()||'-');return}else if(t[0]==='m')menu=t.slice(1);else if(t[0]==='t')task=t.slice(1,400).replace(/: $/,'');place()}
+// The bubble: in the room in the bar beside the picture where there is one, else small at its edge; in a chapter at the middle of the right edge, where neither the map nor the thumb's buttons are.
+let was=null;const place=()=>{const s=at('say'),c=open(),w=innerWidth,h=innerHeight;if(c!==was){was=c;task='';menu='play'}if(c)at('how').classList.remove('on')
+const side=(w-h*16/9)/2,low=(h-w*9/16)/2,big=c||side>=50||low>=50?coarse?44:36:coarse?34:28;s.style.width=s.style.height=big+'px';s.style.right='calc(env(safe-area-inset-right,0px) + '+(big>30?8:7)+'px)'
+if(!c&&side<50&&low>=50){s.style.top='auto';s.style.bottom='calc(env(safe-area-inset-bottom,0px) + 8px)'}else{s.style.bottom='auto';s.style.top='calc('+(c?38:46)+'% - '+big/2+'px)'}
+// The button for the whole screen stands beside the picture in the room, not on its tabs.
+const full=at('full');if(full)full.style.left=!c&&side>=54&&B.here==='christmas'?'calc(env(safe-area-inset-left,0px) + 14px)':''
+s.classList.toggle('clear',!c||menu!=='play');s.setAttribute('aria-label',WORDS[lang()].say);s.title=WORDS[lang()].say}
+place();addEventListener('resize',place);setInterval(place,1000)}</script>
+<style>#say{opacity:.85}</style>
