@@ -1,0 +1,11 @@
+model stall ground=yes
+style new detail=0.5
+table: box (1.7,0.1,0.95) at=(0,0.86,0) color=#92603a round=0.03
+mirror x
+  leg: box (0.1,0.84,0.8) at=(0.72,0.42,0) color=#80502c
+basket: lathe [(0.2,0),(0.26,0.2),(0.24,0.2),(0.18,0.03)] smooth=10 at=(-0.45,0.91,0) color=#c89a52
+fruit: ball 0.085 at=(-0.5,1.1,0.05) color=#d8823a
+fruit2: ball 0.085 at=(-0.38,1.11,-0.04) color=#d8823a
+loaf: ball (0.17,0.06,0.17) at=(0.15,0.96,0.1) color=#dca45c
+loaf2: ball (0.17,0.06,0.17) at=(0.42,0.96,-0.1) color=#e0ae68
+loaf3: ball (0.17,0.06,0.17) at=(0.3,1.04,0.02) color=#dca45c

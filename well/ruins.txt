@@ -1,0 +1,7 @@
+model ruins ground=yes
+style new
+a: box (13,3.4,3) at=(-7,1.2,0) color=#ecd6ac
+b: box (4,6.5,3.4) at=(2.5,2.4,0) color=#dcc090
+c: box (6,2.6,3) at=(9.5,0.8,0) color=#ecd6ac
+d: cylinder 1.2 8 at=(-16,3.2,1) color=#f3dcb2
+e: cylinder 1.2 5 at=(-20,1.8,1) color=#e6cc9c

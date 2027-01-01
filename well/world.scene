@@ -1,0 +1,229 @@
+// Written by make/world.py: change that one. Ground, houses, walls, trees and things; what moves is drawn by draw.blood.
+scene world min=-200,-60,-200 max=200,120,200
+
+entity view at=5,3.2,9
+  camera target=-1,1.2,0 fov=46
+entity air
+  sky look=fair
+entity ground
+  terrain size=240 relief=4 scale=60 flat=96 seed=5 color=#e8c07c second=#dba866
+  cover none
+entity start at=-30,0.1,-9
+  spawn who=player
+entity day at=-8,0.5,8
+  sound say="quiet insects on a hot day" range=60 gain=0.16
+sound name=frog_croak file=frog_croak.sfx loop=no
+sound name=door_creak file=door_creak.sfx loop=no
+sound name=door_slam file=door_slam.sfx loop=no
+entity house_1 at=-30.00,0.00,-2.00 yaw=0 tags=ghost
+  model file=house.txt with="wide=7.0 high=3.3 deep=6.0 wall=#ecca96 cloth=#c4553a kind=0"
+entity house_2 at=-38.00,0.00,-2.00 yaw=0 tags=ghost
+  model file=house.txt with="wide=7.4 high=3.7 deep=6.0 wall=#e6c08a cloth=#3f7f8f kind=2"
+entity house_3 at=-46.50,0.00,-2.00 yaw=0 tags=ghost
+  model file=house.txt with="wide=8.0 high=3.2 deep=6.0 wall=#efd3a4 cloth=#c98a34 kind=1"
+entity house_4 at=-54.00,0.00,-2.00 yaw=0 tags=ghost
+  model file=house.txt with="wide=6.0 high=3.6 deep=6.0 wall=#e2b982 cloth=#7a5a9a kind=0"
+entity house_5 at=-54.00,0.00,-15.00 yaw=0 tags=ghost
+  model file=house.txt with="wide=7.0 high=3.6 deep=6.0 wall=#ecc890 cloth=#5f8a5a kind=1"
+entity house_6 at=-46.00,0.00,-15.00 yaw=0 tags=ghost
+  model file=house.txt with="wide=7.4 high=4.6 deep=6.0 wall=#ecca96 cloth=#c4553a kind=0"
+entity house_7 at=-38.00,0.00,-15.00 yaw=0 tags=ghost
+  model file=house.txt with="wide=7.0 high=3.8 deep=6.0 wall=#e6c08a cloth=#3f7f8f kind=2"
+entity house_8 at=-30.00,0.00,-15.00 yaw=0 tags=ghost
+  model file=house.txt with="wide=7.6 high=3.4 deep=6.0 wall=#efd3a4 cloth=#c98a34 kind=1"
+entity house_9 at=-65.00,0.00,-4.00 yaw=0 tags=ghost
+  model file=house.txt with="wide=7.0 high=4.8 deep=10.0 wall=#e2b982 cloth=#7a5a9a kind=0"
+entity house_10 at=-65.00,0.00,-15.00 yaw=0 tags=ghost
+  model file=house.txt with="wide=7.0 high=4.0 deep=8.0 wall=#ecc890 cloth=#5f8a5a kind=2"
+entity hut_11 at=-29.00,0.00,-25.00 yaw=0 tags=ghost
+  model file=hut.txt with="wide=6.2 high=4.2 wall=#e6c08a dome=1"
+entity hut_12 at=-36.93,0.00,-25.00 yaw=0 tags=ghost
+  model file=hut.txt with="wide=7 high=5 wall=#ecca96 dome=0"
+entity hut_13 at=-45.01,0.00,-25.00 yaw=0 tags=ghost
+  model file=hut.txt with="wide=5.8 high=5.8 wall=#dfb680 dome=0"
+entity hut_14 at=-52.53,0.00,-25.00 yaw=0 tags=ghost
+  model file=hut.txt with="wide=6.2 high=4.2 wall=#e6c08a dome=1"
+entity hut_15 at=-60.29,0.00,-25.00 yaw=0 tags=ghost
+  model file=hut.txt with="wide=7 high=5 wall=#ecca96 dome=0"
+entity hut_16 at=-67.52,0.00,-25.00 yaw=0 tags=ghost
+  model file=hut.txt with="wide=5.8 high=5.8 wall=#dfb680 dome=0"
+entity hut_17 at=-29.82,0.00,-34.00 yaw=0 tags=ghost
+  model file=hut.txt with="wide=5.8 high=5.8 wall=#dfb680 dome=0"
+entity hut_18 at=-36.70,0.00,-34.00 yaw=0 tags=ghost
+  model file=hut.txt with="wide=6.2 high=4.2 wall=#e6c08a dome=1"
+entity hut_19 at=-45.00,0.00,-34.00 yaw=0 tags=ghost
+  model file=hut.txt with="wide=7 high=5 wall=#ecca96 dome=0"
+entity hut_20 at=-52.43,0.00,-34.00 yaw=0 tags=ghost
+  model file=hut.txt with="wide=5.8 high=5.8 wall=#dfb680 dome=0"
+entity hut_21 at=-60.18,0.00,-34.00 yaw=0 tags=ghost
+  model file=hut.txt with="wide=6.2 high=4.2 wall=#e6c08a dome=1"
+entity hut_22 at=-67.56,0.00,-34.00 yaw=0 tags=ghost
+  model file=hut.txt with="wide=7 high=5 wall=#ecca96 dome=0"
+entity pier_23 at=-20.00,0.00,0.40 yaw=90 tags=ghost
+  model file=pier.txt
+entity pier2_24 at=-20.00,0.00,6.70 yaw=90 tags=ghost
+  model file=pier2.txt
+entity gatetop_25 at=-20.00,3.10,3.90 yaw=90 tags=ghost
+  model file=gatetop.txt size=1.00,1.00,1.00
+entity townwall_26 at=-20.00,0.00,-3.30 yaw=90 tags=ghost
+  model file=townwall.txt
+entity townwall_27 at=-20.00,0.00,-7.25 yaw=90 tags=ghost
+  model file=townwall.txt
+entity townwall_28 at=-20.00,0.00,-11.20 yaw=90 tags=ghost
+  model file=townwall.txt
+entity townwall_29 at=-20.00,0.00,9.90 yaw=90 tags=ghost
+  model file=townwall.txt size=0.90,0.90,1.00
+entity townwall_30 at=-22.60,0.00,-12.60 yaw=0 tags=ghost
+  model file=townwall.txt size=1.20,0.92,0.90
+entity lowwall_31 at=-57.60,0.00,6.90 yaw=0 tags=ghost
+  model file=lowwall.txt
+entity lowwall_32 at=-53.70,0.00,6.90 yaw=180 tags=ghost
+  model file=lowwall.txt
+entity lowwall_33 at=-49.80,0.00,6.90 yaw=0 tags=ghost
+  model file=lowwall.txt
+entity lowwall_34 at=-45.90,0.00,6.90 yaw=180 tags=ghost
+  model file=lowwall.txt
+entity lowwall_35 at=-42.00,0.00,6.90 yaw=0 tags=ghost
+  model file=lowwall.txt
+entity lowwall_36 at=-38.10,0.00,6.90 yaw=180 tags=ghost
+  model file=lowwall.txt
+entity lowwall_37 at=-34.20,0.00,6.90 yaw=0 tags=ghost
+  model file=lowwall.txt
+entity lowwall_38 at=-30.30,0.00,6.90 yaw=180 tags=ghost
+  model file=lowwall.txt
+entity lowwall_39 at=-26.40,0.00,6.90 yaw=0 tags=ghost
+  model file=lowwall.txt
+entity lowwall_40 at=-22.50,0.00,6.90 yaw=180 tags=ghost
+  model file=lowwall.txt
+entity pot_41 at=-34.20,0.00,1.50 yaw=-1368 tags=ghost
+  model file=pot.txt size=1.05,1.05,1.05
+entity pot_42 at=-34.90,0.00,1.40 yaw=-1396 tags=ghost
+  model file=pot.txt size=0.79,0.79,0.79
+entity pot_43 at=-42.40,0.00,1.50 yaw=-1696 tags=ghost
+  model file=pot.txt size=1.18,1.18,1.18
+entity pot_44 at=-50.70,0.00,1.40 yaw=-2028 tags=ghost
+  model file=pot.txt size=0.92,0.92,0.92
+entity pot_45 at=-42.20,0.00,-11.40 yaw=-1688 tags=ghost
+  model file=pot.txt size=1.05,1.05,1.05
+entity pot_46 at=-50.20,0.00,-11.50 yaw=-2008 tags=ghost
+  model file=pot.txt size=1.18,1.18,1.18
+entity pot_47 at=-33.80,0.00,-11.50 yaw=-1352 tags=ghost
+  model file=pot.txt size=0.92,0.92,0.92
+entity pot_48 at=-27.40,0.00,6.20 yaw=-1096 tags=ghost
+  model file=pot.txt size=0.92,0.92,0.92
+entity pot_49 at=-44.00,0.00,6.30 yaw=-1760 tags=ghost
+  model file=pot.txt size=0.79,0.79,0.79
+entity pot_50 at=-26.40,0.00,-4.30 yaw=-1056 tags=ghost
+  model file=pot.txt size=1.05,1.05,1.05
+entity hay_51 at=-36.00,0.00,-4.60 yaw=8 tags=ghost
+  model file=hay.txt
+entity hay_52 at=-37.20,0.00,-4.50 yaw=-12 tags=ghost
+  model file=hay.txt
+entity hay_53 at=-48.00,0.00,6.20 yaw=4 tags=ghost
+  model file=hay.txt
+entity hay_54 at=-26.00,0.00,6.10 yaw=-6 tags=ghost
+  model file=hay.txt
+entity oven_55 at=-44.00,0.00,8.50 yaw=180 tags=ghost
+  model file=oven.txt size=0.95,0.95,0.95
+entity stall_56 at=-51.00,0.00,5.90 yaw=180 tags=ghost
+  model file=stall.txt
+entity washing_57 at=-47.80,2.95,-5.40 yaw=0 tags=ghost
+  model file=washing.txt
+entity paving_58 at=0.00,0.00,0.00 yaw=0 tags=ghost
+  model file=paving.txt
+entity well_59 at=0.00,0.00,0.00 yaw=0 tags=ghost
+  model file=well.txt
+entity seat_60 at=1.00,0.00,2.40 yaw=0 tags=ghost
+  model file=seat.txt
+entity trough_61 at=3.60,0.00,-1.00 yaw=0 tags=ghost
+  model file=trough.txt
+entity grave_62 at=9.60,0.00,-3.60 yaw=0 tags=ghost
+  model file=grave.txt
+entity olive_63 at=-8.60,0.00,-6.40 yaw=0 tags=ghost
+  model file=olive.txt size=1.44,1.44,1.44
+entity olive_64 at=6.20,0.00,-5.00 yaw=77 tags=ghost
+  model file=olive.txt size=1.55,1.55,1.55
+entity olive_65 at=14.00,0.00,-9.00 yaw=154 tags=ghost
+  model file=olive.txt size=1.17,1.17,1.17
+entity olive_66 at=-15.00,0.00,-19.00 yaw=231 tags=ghost
+  model file=olive.txt size=1.17,1.17,1.17
+entity olive_67 at=-6.00,0.00,-22.00 yaw=308 tags=ghost
+  model file=olive.txt size=1.28,1.28,1.28
+entity olive_68 at=4.00,0.00,-20.00 yaw=385 tags=ghost
+  model file=olive.txt size=1.17,1.17,1.17
+entity olive_69 at=13.00,0.00,-24.00 yaw=462 tags=ghost
+  model file=olive.txt size=1.28,1.28,1.28
+entity olive_70 at=22.00,0.00,-17.00 yaw=539 tags=ghost
+  model file=olive.txt size=1.23,1.23,1.23
+entity olive_71 at=22.00,0.00,6.40 yaw=616 tags=ghost
+  model file=olive.txt size=1.17,1.17,1.17
+entity olive_72 at=-18.00,0.00,15.00 yaw=693 tags=ghost
+  model file=olive.txt size=1.12,1.12,1.12
+entity cypress_73 at=-26.00,0.00,-19.50 yaw=0 tags=ghost
+  model file=cypress.txt size=0.95,0.95,0.95
+entity cypress_74 at=-34.20,0.00,-20.00 yaw=50 tags=ghost
+  model file=cypress.txt size=1.02,1.02,1.02
+entity cypress_75 at=-61.00,0.00,-21.00 yaw=100 tags=ghost
+  model file=cypress.txt size=1.09,1.09,1.09
+entity cypress_76 at=9.00,0.00,-34.00 yaw=150 tags=ghost
+  model file=cypress.txt size=1.16,1.16,1.16
+entity cypress_77 at=12.50,0.00,-36.00 yaw=200 tags=ghost
+  model file=cypress.txt size=1.23,1.23,1.23
+entity rock_78 at=18.53,0.00,-15.22 yaw=226 tags=ghost
+  model file=rock.txt size=0.71,0.64,0.71
+entity rock_79 at=11.39,0.00,-19.27 yaw=74 tags=ghost
+  model file=rock.txt size=1.11,1.00,1.11
+entity rock_80 at=22.71,0.00,-14.62 yaw=194 tags=ghost
+  model file=rock.txt size=0.99,0.89,0.99
+entity rock_81 at=16.24,0.00,-18.72 yaw=217 tags=ghost
+  model file=rock.txt size=0.81,0.73,0.81
+entity rock_82 at=4.46,0.00,-17.83 yaw=8 tags=ghost
+  model file=rock.txt size=1.25,1.12,1.25
+entity rock_83 at=5.80,0.00,-22.51 yaw=37 tags=ghost
+  model file=rock.txt size=1.23,1.11,1.23
+entity rock_84 at=20.26,0.00,-26.16 yaw=20 tags=ghost
+  model file=rock.txt size=1.03,0.93,1.03
+entity rock_85 at=10.89,0.00,-13.93 yaw=65 tags=ghost
+  model file=rock.txt size=0.67,0.60,0.67
+entity rock_86 at=13.87,0.00,-23.34 yaw=329 tags=ghost
+  model file=rock.txt size=1.20,1.08,1.20
+entity rock_87 at=19.13,0.00,-24.61 yaw=129 tags=ghost
+  model file=rock.txt size=0.96,0.86,0.96
+entity rock_88 at=15.44,0.00,-18.01 yaw=68 tags=ghost
+  model file=rock.txt size=1.13,1.02,1.13
+entity rock_89 at=11.99,0.00,-25.60 yaw=84 tags=ghost
+  model file=rock.txt size=0.70,0.63,0.70
+entity rock_90 at=28.85,0.00,-22.14 yaw=62 tags=ghost
+  model file=rock.txt size=0.81,0.73,0.81
+entity ruins_91 at=6.00,44.80,-113.00 yaw=0 tags=ghost
+  model file=ruins.txt size=0.62,0.62,0.62
+entity shaft_92 at=110.00,400.00,90.00 yaw=0 tags=ghost
+  model file=shaft.txt
+entity curb_93 at=110.00,400.00,90.00 yaw=0 tags=ghost
+  model file=curb.txt
+entity paving_94 at=110.00,400.00,90.00 yaw=0 tags=ghost
+  model file=paving.txt
+entity deck_95 at=110.00,400.00,90.00 yaw=0 tags=ghost
+  model file=deck.txt
+entity seat_96 at=111.00,400.00,92.40 yaw=0 tags=ghost
+  model file=seat.txt
+entity mouth_97 at=60.00,380.00,150.00 yaw=0 tags=ghost
+  model file=mouth.txt
+entity jar_own at=0,0,0 tags=stock
+  model file=jar.txt
+entity doll_own at=0,0,0 tags=stock
+  model file=doll.txt
+entity frog_own at=0,0,0 tags=stock
+  model file=frog.txt
+entity stick_own at=0,0,0 tags=stock
+  model file=stick.txt
+entity scarf_own at=0,0,0 tags=stock
+  model file=scarf.txt
+entity loaf_own at=0,0,0 tags=stock
+  model file=loaf.txt
+entity door_own at=0,0,0 tags=stock
+  model file=door.txt
+entity fire_own at=0,0,0 tags=stock
+  model file=fire.txt
+entity blanket_own at=0,0,0 tags=stock
+  model file=blanket.txt

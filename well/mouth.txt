@@ -1,0 +1,11 @@
+model mouth
+style new detail=0.8
+sky: cylinder 0.9 0.04 at=(0,0,0) smooth=40 color=#a9dcf2
+cloud: ball (0.34,0.012,0.12) at=(-0.42,0.022,-0.34) color=#e6f6fc
+cloud2: ball (0.24,0.012,0.09) at=(-0.18,0.022,-0.48) color=#e6f6fc
+head: ball (0.22,0.014,0.27) at=(0.08,0.03,0.0) smooth=24 color=#4f86a6
+hair: ball (0.29,0.012,0.33) at=(0.08,0.026,0.07) smooth=24 color=#467a9a
+neck: box (0.24,0.02,0.3) at=(0.08,0.026,0.34) color=#4f86a6
+body: ball (0.62,0.014,0.36) at=(0.08,0.028,0.68) smooth=24 color=#5a92b2
+rim: lathe [(0.86,-0.3),(0.9,0.05),(0.96,0.2),(1.06,0.24),(1.14,0.18),(1.02,-0.1),(0.9,-0.6),(1.1,-0.9),(1.7,-1.5)] smooth=40 color=#cf6f3c
+floor: cylinder 11 0.1 at=(0,-1.5,0) color=#e6c58c

@@ -1,0 +1,4 @@
+model seat ground=yes
+style new detail=0.5
+a: box (1.5,0.34,0.78) at=(0,0.17,0) color=#d2b284 round=0.06
+b: box (1.56,0.2,0.84) at=(0,0.45,0) color=#ecd6ac round=0.07

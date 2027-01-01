@@ -1,0 +1,66 @@
+model well ground=yes
+style new detail=0.5
+core: tube 1.36 0.93 0.62 at=(0,0.31,0) smooth=24 color=#8a6a4a
+group low0 at=(0,0,0) rot=(0,0.0,0)
+  l0: box (0.55,0.36,0.52) at=(0,0.18,1.16) color=#dcbf90 tint=0.93 round=0.05
+group low1 at=(0,0,0) rot=(0,27.7,0)
+  l1: box (0.55,0.36,0.52) at=(0,0.18,1.16) color=#ecd6ac tint=0.95 round=0.05
+group low2 at=(0,0,0) rot=(0,55.4,0)
+  l2: box (0.55,0.36,0.52) at=(0,0.18,1.16) color=#e6cda0 tint=0.91 round=0.05
+group low3 at=(0,0,0) rot=(0,83.1,0)
+  l3: box (0.55,0.36,0.52) at=(0,0.18,1.16) color=#ecd6ac tint=0.95 round=0.05
+group low4 at=(0,0,0) rot=(0,110.8,0)
+  l4: box (0.55,0.36,0.52) at=(0,0.18,1.16) color=#d2b284 tint=0.98 round=0.05
+group low5 at=(0,0,0) rot=(0,138.5,0)
+  l5: box (0.55,0.36,0.52) at=(0,0.18,1.16) color=#e6cda0 tint=0.92 round=0.05
+group low6 at=(0,0,0) rot=(0,166.2,0)
+  l6: box (0.55,0.36,0.52) at=(0,0.18,1.16) color=#d2b284 tint=0.93 round=0.05
+group low7 at=(0,0,0) rot=(0,193.8,0)
+  l7: box (0.55,0.36,0.52) at=(0,0.18,1.16) color=#dcbf90 tint=0.98 round=0.05
+group low8 at=(0,0,0) rot=(0,221.5,0)
+  l8: box (0.55,0.36,0.52) at=(0,0.18,1.16) color=#d2b284 tint=0.92 round=0.05
+group low9 at=(0,0,0) rot=(0,249.2,0)
+  l9: box (0.55,0.36,0.52) at=(0,0.18,1.16) color=#e6cda0 tint=0.98 round=0.05
+group low10 at=(0,0,0) rot=(0,276.9,0)
+  l10: box (0.55,0.36,0.52) at=(0,0.18,1.16) color=#d2b284 tint=0.98 round=0.05
+group low11 at=(0,0,0) rot=(0,304.6,0)
+  l11: box (0.55,0.36,0.52) at=(0,0.18,1.16) color=#dcbf90 tint=0.92 round=0.05
+group low12 at=(0,0,0) rot=(0,332.3,0)
+  l12: box (0.55,0.36,0.52) at=(0,0.18,1.16) color=#d2b284 tint=0.96 round=0.05
+group top0 at=(0,0,0) rot=(0,9.0,0)
+  t0: box (0.66,0.38,0.58) at=(0,0.557,1.14) color=#d2b284 tint=0.99 round=0.07
+  g0: box (0.05,0.03,0.56) at=(0.03,0.735,1.14) color=#8a6a4a round=0.01
+  h0: box (0.05,0.3,0.03) at=(0.03,0.6,0.85) color=#8a6a4a
+group top1 at=(0,0,0) rot=(0,41.7,0)
+  t1: box (0.66,0.38,0.58) at=(0,0.555,1.14) color=#dcbf90 tint=0.99 round=0.07
+group top2 at=(0,0,0) rot=(0,74.5,0)
+  t2: box (0.66,0.38,0.58) at=(0,0.549,1.14) color=#e6cda0 tint=1.06 round=0.07
+  g2: box (0.05,0.03,0.56) at=(0.10,0.735,1.14) color=#8a6a4a round=0.01
+  h2: box (0.05,0.3,0.03) at=(0.10,0.6,0.85) color=#8a6a4a
+group top3 at=(0,0,0) rot=(0,107.2,0)
+  t3: box (0.66,0.38,0.58) at=(0,0.563,1.14) color=#d2b284 tint=0.98 round=0.07
+  g3: box (0.05,0.03,0.56) at=(-0.06,0.735,1.14) color=#8a6a4a round=0.01
+  h3: box (0.05,0.3,0.03) at=(-0.06,0.6,0.85) color=#8a6a4a
+group top4 at=(0,0,0) rot=(0,139.9,0)
+  t4: box (0.66,0.38,0.58) at=(0,0.556,1.14) color=#d2b284 tint=1.05 round=0.07
+group top5 at=(0,0,0) rot=(0,172.6,0)
+  t5: box (0.66,0.38,0.58) at=(0,0.550,1.14) color=#ecd6ac tint=1.01 round=0.07
+  g5: box (0.05,0.03,0.56) at=(-0.06,0.735,1.14) color=#8a6a4a round=0.01
+  h5: box (0.05,0.3,0.03) at=(-0.06,0.6,0.85) color=#8a6a4a
+group top6 at=(0,0,0) rot=(0,205.4,0)
+  t6: box (0.66,0.38,0.58) at=(0,0.549,1.14) color=#dcbf90 tint=1.00 round=0.07
+  g6: box (0.05,0.03,0.56) at=(0.09,0.735,1.14) color=#8a6a4a round=0.01
+  h6: box (0.05,0.3,0.03) at=(0.09,0.6,0.85) color=#8a6a4a
+group top7 at=(0,0,0) rot=(0,238.1,0)
+  t7: box (0.66,0.38,0.58) at=(0,0.536,1.14) color=#e6cda0 tint=1.02 round=0.07
+group top8 at=(0,0,0) rot=(0,270.8,0)
+  t8: box (0.66,0.38,0.58) at=(0,0.565,1.14) color=#ecd6ac tint=1.04 round=0.07
+  g8: box (0.05,0.03,0.56) at=(-0.11,0.735,1.14) color=#8a6a4a round=0.01
+  h8: box (0.05,0.3,0.03) at=(-0.11,0.6,0.85) color=#8a6a4a
+group top9 at=(0,0,0) rot=(0,303.5,0)
+  t9: box (0.66,0.38,0.58) at=(0,0.555,1.14) color=#e6cda0 tint=1.01 round=0.07
+  g9: box (0.05,0.03,0.56) at=(-0.09,0.735,1.14) color=#8a6a4a round=0.01
+  h9: box (0.05,0.3,0.03) at=(-0.09,0.6,0.85) color=#8a6a4a
+group top10 at=(0,0,0) rot=(0,336.3,0)
+  t10: box (0.66,0.38,0.58) at=(0,0.554,1.14) color=#d2b284 tint=0.99 round=0.07
+dark: cylinder 0.95 0.3 at=(0,0.2,0) color=#1f1420

@@ -1,0 +1,7 @@
+model fire ground=yes
+style new detail=0.5
+ring i 9 r=0.52
+  s: rock 0.15 at=(0,0.07,0) color=#a8937a tint=rand(0.85,1.08)
+ring i 5 r=0.1
+  log: cylinder 0.06 from=(0,0.08,0.34) to=(0,0.34,-0.06) color=#6a4428
+ash: cylinder 0.42 0.04 at=(0,0.02,0) color=#4a3a34

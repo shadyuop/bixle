@@ -1,0 +1,5 @@
+model pot ground=yes
+param clay=#c8693a
+style new detail=0.5
+body: lathe [(0.001,0),(0.16,0),(0.3,0.2),(0.33,0.38),(0.27,0.55),(0.15,0.66),(0.2,0.76),(0.13,0.76),(0.1,0.6)] smooth=12 color=clay
+band: tube 0.335 0.3 0.05 at=(0,0.4,0) color=#e8c48c

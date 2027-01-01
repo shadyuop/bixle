@@ -1,0 +1,8 @@
+model door
+style new detail=0.5
+leaf: box (1.26,2.02,0.07) at=(0.65,1.03,0) color=#9a6238
+repeat i 3
+  gap: box (0.025,2.0,0.08) at=(0.33+i*0.32,1.03,0) color=#6b3f22
+repeat i 2
+  slat: box (1.2,0.16,0.12) at=(0.65,0.45+i*1.15,0) color=#7a4a2a
+ring: torus 0.07 0.014 at=(1.12,1.05,0.06) rot=(90,0,0) color=#3a2c2c

@@ -1,0 +1,5 @@
+model blanket
+style new detail=0.5
+seat: cylinder 0.3 0.62 at=(0,0,0) rot=(90,0,0) color=#b4483a
+s1: cylinder 0.306 0.06 at=(0,0,-0.2) rot=(90,0,0) color=#f0c468
+s2: cylinder 0.306 0.06 at=(0,0,0.2) rot=(90,0,0) color=#f0c468

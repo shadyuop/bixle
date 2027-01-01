@@ -1,0 +1,20 @@
+style soft-comic version=1
+about comic-ink with daylight in it: shade is a deep warm tone and no black, faces stay clean, the sky is blue.
+for 3d
+needs shader
+
+# colours by their role
+ground=#ffcf33 paper=#fffdf4 ink=#16131c main=#e5383b second=#1f6fd6 accent=#ffcf33 light=#ffffff dark=#2a2350
+contrast=10
+
+
+# models: plain colours, light in three steps, lines in the picture
+normals=smooth bevel=1 sides=0 rough=(0.8,1) metal=(0,0) pattern=0
+steps=3 line=3 inner=1.5 layer=0
+
+# in a running game
+own cold=#9db4c4 the second light, which keeps the edge of what is dark
+own wedge=5 2 30 pixels from one wedge to the next
+own deep=0.42 0 1 how near to ink the deepest shade comes
+own field=#ecc47e the colour of the ground of this land, which evens out its ripples
+game shader=soft-comic calm=1 relief=0 line=2.6 inner=1.1 swell=0.6 breath=0.4 ink=#33202a cool=#c79a92 reach=180 air=0.5

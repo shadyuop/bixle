@@ -1,0 +1,8 @@
+model oven ground=yes
+style new detail=0.5
+base: cylinder 0.8 0.3 at=(0,0.15,0) color=#c99f6c round=0.05
+dome: ball (0.72,0.78,0.72) at=(0,0.35,0) color=#dca878
+mouth: box (0.46,0.4,0.2) at=(0,0.55,0.62) color=#35201c round=0.04
+coal: box (0.34,0.08,0.1) at=(0,0.42,0.7) color=#ff8a3a
+top: cylinder 0.16 0.14 at=(0,1.14,0) color=#35201c
+loaf: ball (0.17,0.06,0.17) at=(-0.55,0.34,0.5) color=#dca45c

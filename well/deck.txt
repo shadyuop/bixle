@@ -1,0 +1,3 @@
+model deck
+style new
+earth: tube 9 1.45 0.2 at=(0,-0.1,0) smooth=28 color=#ecc88c

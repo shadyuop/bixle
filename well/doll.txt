@@ -1,0 +1,12 @@
+model doll
+style new detail=0.5
+skirt: cone 0.1 0.26 at=(0,0.13,0) color=#c4473a
+body: ball (0.06,0.08,0.05) at=(0,0.25,0) color=#c4473a
+arms: capsule 0.024 0.28 at=(0,0.27,0) rot=(0,0,90) color=#e6d2a8
+head: ball 0.072 at=(0,0.39,0) color=#ecd8b0
+hair: ball (0.078,0.05,0.078) at=(0,0.43,-0.012) color=#5a3826
+mirror x
+  plait: capsule 0.018 0.14 at=(0.075,0.35,-0.01) rot=(0,0,12) color=#5a3826
+  eye: ball 0.011 at=(0.026,0.4,0.068) color=#2a1b16
+scarf: torus 0.05 0.018 at=(0,0.325,0) color=#e8b040
+belt: torus 0.062 0.012 at=(0,0.215,0) color=#f0d9a6
